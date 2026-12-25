@@ -68,16 +68,56 @@
                                     <i class="bi bi-speedometer2 me-1"></i> Dashboard
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('student.lecturers.*') || request()->routeIs('student.reservations.create') ? 'active fw-semibold' : '' }}" href="{{ route('student.lecturers.index') }}">
+                                    <i class="bi bi-search me-1"></i> Cari Dosen
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('student.tickets.*') ? 'active fw-semibold' : '' }}" href="{{ route('student.tickets.index') }}">
+                                    <i class="bi bi-ticket-perforated me-1"></i> Tiket Saya
+                                </a>
+                            </li>
                         @elseif (auth()->user()->isLecturer())
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('lecturer.dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('lecturer.dashboard') }}">
                                     <i class="bi bi-speedometer2 me-1"></i> Dashboard
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('lecturer.schedules.*') ? 'active fw-semibold' : '' }}" href="{{ route('lecturer.schedules.index') }}">
+                                    <i class="bi bi-calendar-week me-1"></i> Jadwal Saya
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('lecturer.queue.*') ? 'active fw-semibold' : '' }}" href="{{ route('lecturer.queue.index') }}">
+                                    <i class="bi bi-people me-1"></i> Panel Antrean
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('lecturer.notes.*') ? 'active fw-semibold' : '' }}" href="{{ route('lecturer.notes.index') }}">
+                                    <i class="bi bi-journal-text me-1"></i> Riwayat Catatan
+                                </a>
+                            </li>
                         @elseif (auth()->user()->isAdmin())
                             <li class="nav-item">
                                 <a class="nav-link {{ request()->routeIs('admin.dashboard') ? 'active fw-semibold' : '' }}" href="{{ route('admin.dashboard') }}">
                                     <i class="bi bi-speedometer2 me-1"></i> Dashboard
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.users.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.users.index') }}">
+                                    <i class="bi bi-person-badge me-1"></i> Pengguna
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.schedules.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.schedules.index') }}">
+                                    <i class="bi bi-calendar3 me-1"></i> Semua Jadwal
+                                </a>
+                            </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.logs.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.logs.index') }}">
+                                    <i class="bi bi-activity me-1"></i> Log Sistem
                                 </a>
                             </li>
                         @endif
