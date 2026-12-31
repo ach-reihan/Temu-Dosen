@@ -14,7 +14,7 @@ class ProfileController extends Controller
     public function edit(Request $request): View
     {
         $user = $request->user();
-        $user->loadMissing('lecturerProfile');
+        $user->loadMissing(['lecturerProfile', 'tenant']);
 
         return view('profile.edit', [
             'user' => $user,

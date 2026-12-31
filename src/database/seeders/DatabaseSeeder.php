@@ -6,6 +6,7 @@ use App\Models\Appointment;
 use App\Models\AppointmentLog;
 use App\Models\LecturerProfile;
 use App\Models\Schedule;
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
@@ -16,14 +17,34 @@ class DatabaseSeeder extends Seeder
     use WithoutModelEvents;
 
     /**
-     * Seed the application's database with realistic Indonesian demo data.
+     * Seed the application's database with realistic Indonesian multi-tenant demo data.
      */
     public function run(): void
     {
         $defaultPassword = Hash::make('password');
 
+        // Tenant 1: S1 Teknologi Informasi (ULM)
+        $tenantTi = Tenant::create([
+            'kode' => 'TI-ULM',
+            'nama' => 'S1 Teknologi Informasi',
+            'slug' => 'ti-ulm',
+            'fakultas_institusi' => 'Fakultas Teknik, Universitas Lambung Mangkurat',
+            'is_active' => true,
+        ]);
+
+        // Tenant 2: S1 Teknik Elektro (ULM) — demonstrates multi-tenant SaaS isolation
+        $tenantTe = Tenant::create([
+            'kode' => 'TE-ULM',
+            'nama' => 'S1 Teknik Elektro',
+            'slug' => 'te-ulm',
+            'fakultas_institusi' => 'Fakultas Teknik, Universitas Lambung Mangkurat',
+            'is_active' => true,
+        ]);
+
+        // --- Tenant 1 (TI-ULM) Users ---
         // 1 Admin
         User::create([
+            'tenant_id' => $tenantTi->id,
             'nama' => 'Administrator TemuDosen',
             'nim_nip' => 'ADM001',
             'email' => 'admin@temudosen.test',
@@ -67,6 +88,7 @@ class DatabaseSeeder extends Seeder
         $lecturers = [];
         foreach ($lecturerData as $item) {
             $lecturer = User::create([
+                'tenant_id' => $tenantTi->id,
                 'nama' => $item['nama'],
                 'nim_nip' => $item['nim_nip'],
                 'email' => $item['email'],
@@ -98,6 +120,7 @@ class DatabaseSeeder extends Seeder
         $students = [];
         foreach ($studentData as $item) {
             $students[] = User::create([
+                'tenant_id' => $tenantTi->id,
                 'nama' => $item['nama'],
                 'nim_nip' => $item['nim_nip'],
                 'email' => $item['email'],
@@ -108,7 +131,7 @@ class DatabaseSeeder extends Seeder
             ]);
         }
 
-        // Sample Schedules (all satisfy CHECK constraints)
+        // Sample Schedules for Tenant 1 (all satisfy CHECK constraints)
         $today = now()->toDateString();
         $tomorrow = now()->addDay()->toDateString();
         $nextWeek = now()->addDays(3)->toDateString();
@@ -158,7 +181,7 @@ class DatabaseSeeder extends Seeder
             'status' => Schedule::STATUS_CLOSED,
         ]);
 
-        // Sample Appointments & Audit Logs
+        // Sample Appointments & Audit Logs for Tenant 1
         $this->seedAppointment(
             schedule: $scheduleClosed,
             student: $students[0],
@@ -255,6 +278,71 @@ class DatabaseSeeder extends Seeder
             lecturerNote: null,
             transitions: [
                 [null, Appointment::STATUS_WAITING, $students[1]->id],
+            ],
+        );
+
+        // --- Tenant 2 (TE-ULM) Demo Data ---
+        User::create([
+            'tenant_id' => $tenantTe->id,
+            'nama' => 'Administrator Teknik Elektro',
+            'nim_nip' => 'ADM-TE01',
+            'email' => 'admin.te@temudosen.test',
+            'no_wa' => '081200000002',
+            'password_hash' => $defaultPassword,
+            'role' => User::ROLE_ADMIN,
+            'is_active' => true,
+        ]);
+
+        $teLecturer = User::create([
+            'tenant_id' => $tenantTe->id,
+            'nama' => 'Dr. Ir. Rahmat Hidayat, S.T., M.T.',
+            'nim_nip' => '198104182008011004',
+            'email' => 'dosen.te1@temudosen.test',
+            'no_wa' => '081251000201',
+            'password_hash' => $defaultPassword,
+            'role' => User::ROLE_LECTURER,
+            'is_active' => true,
+        ]);
+
+        LecturerProfile::create([
+            'user_id' => $teLecturer->id,
+            'nidn' => '0018048104',
+            'bidang_keahlian' => 'Sistem Tenaga & Kendali Otomatis',
+            'ruang_kerja' => 'Ruang Dosen TE Lt. 1 - R.105',
+        ]);
+
+        $teStudent = User::create([
+            'tenant_id' => $tenantTe->id,
+            'nama' => 'Fajar Nugroho',
+            'nim_nip' => '2310815110001',
+            'email' => 'mhs.te1@temudosen.test',
+            'no_wa' => '082151002001',
+            'password_hash' => $defaultPassword,
+            'role' => User::ROLE_STUDENT,
+            'is_active' => true,
+        ]);
+
+        $teSchedule = Schedule::create([
+            'lecturer_id' => $teLecturer->id,
+            'tanggal' => $tomorrow,
+            'jam_mulai' => '09:00:00',
+            'jam_selesai' => '11:00:00',
+            'lokasi' => 'Ruang Dosen TE Lt. 1 - R.105',
+            'durasi_menit' => 20,
+            'kuota' => 4,
+            'status' => Schedule::STATUS_ACTIVE,
+        ]);
+
+        $this->seedAppointment(
+            schedule: $teSchedule,
+            student: $teStudent,
+            queueNumber: 1,
+            topic: 'Bimbingan Perancangan Kendali PID Motor DC',
+            description: 'Evaluasi hasil simulasi respons transien pada MATLAB/Simulink.',
+            finalStatus: Appointment::STATUS_WAITING,
+            lecturerNote: null,
+            transitions: [
+                [null, Appointment::STATUS_WAITING, $teStudent->id],
             ],
         );
     }

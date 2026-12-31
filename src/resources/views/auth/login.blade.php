@@ -12,7 +12,7 @@
                         <i class="bi bi-calendar2-check-fill text-warning fs-4"></i>
                     </div>
                     <h1 class="h4 fw-bold td-text-navy mb-1">Masuk ke TemuDosen</h1>
-                    <p class="text-muted small mb-0">Layanan penjadwalan dan antrean bimbingan dosen TI ULM</p>
+                    <p class="text-muted small mb-0">Layanan SaaS penjadwalan dan antrean bimbingan dosen</p>
                 </div>
 
                 <form method="POST" action="{{ route('login.attempt') }}" novalidate>
@@ -57,9 +57,13 @@
 
                 <hr class="my-4">
 
-                <p class="text-center text-muted small mb-0">
+                <p class="text-center text-muted small mb-2">
                     Mahasiswa baru dan belum punya akun?
                     <a href="{{ route('register') }}" class="fw-semibold td-text-navy text-decoration-none">Daftar di sini</a>
+                </p>
+                <p class="text-center text-muted small mb-0">
+                    Ingin mendaftarkan program studi atau institusi baru?
+                    <a href="{{ route('tenant.register') }}" class="fw-semibold td-text-navy text-decoration-none">Daftar Institusi</a>
                 </p>
             </div>
         </div>

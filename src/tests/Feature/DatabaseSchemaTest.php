@@ -6,6 +6,7 @@ use App\Models\Appointment;
 use App\Models\AppointmentLog;
 use App\Models\LecturerProfile;
 use App\Models\Schedule;
+use App\Models\Tenant;
 use App\Models\User;
 use Database\Seeders\DatabaseSeeder;
 use Illuminate\Database\QueryException;
@@ -20,8 +21,13 @@ class DatabaseSchemaTest extends TestCase
 
     public function test_core_tables_have_expected_columns(): void
     {
+        $this->assertTrue(Schema::hasColumns('tenants', [
+            'id', 'kode', 'nama', 'slug', 'fakultas_institusi', 'is_active', 'created_at',
+        ]));
+        $this->assertFalse(Schema::hasColumn('tenants', 'updated_at'));
+
         $this->assertTrue(Schema::hasColumns('users', [
-            'id', 'nama', 'nim_nip', 'email', 'no_wa', 'password_hash', 'role', 'is_active', 'created_at',
+            'id', 'tenant_id', 'nama', 'nim_nip', 'email', 'no_wa', 'password_hash', 'role', 'is_active', 'created_at',
         ]));
         $this->assertFalse(Schema::hasColumn('users', 'updated_at'));
 
@@ -60,23 +66,38 @@ class DatabaseSchemaTest extends TestCase
     {
         $this->seed(DatabaseSeeder::class);
 
-        $this->assertSame(1, User::where('role', User::ROLE_ADMIN)->count());
-        $this->assertSame(3, User::where('role', User::ROLE_LECTURER)->count());
-        $this->assertSame(5, User::where('role', User::ROLE_STUDENT)->count());
-        $this->assertSame(3, LecturerProfile::count());
-        $this->assertSame(4, Schedule::count());
-        $this->assertSame(7, Appointment::count());
-        $this->assertGreaterThanOrEqual(7, AppointmentLog::count());
+        $this->assertSame(2, Tenant::count());
+        $this->assertSame(2, User::where('role', User::ROLE_ADMIN)->count());
+        $this->assertSame(4, User::where('role', User::ROLE_LECTURER)->count());
+        $this->assertSame(6, User::where('role', User::ROLE_STUDENT)->count());
+        $this->assertSame(4, LecturerProfile::count());
+        $this->assertSame(5, Schedule::count());
+        $this->assertSame(8, Appointment::count());
+        $this->assertGreaterThanOrEqual(8, AppointmentLog::count());
 
         $lecturer = User::where('email', 'dosen1@temudosen.test')->firstOrFail();
         $this->assertTrue($lecturer->isLecturer());
+        $this->assertSame('TI-ULM', $lecturer->tenant->kode);
         $this->assertNotNull($lecturer->lecturerProfile);
         $this->assertNotEmpty($lecturer->schedules);
+
+        $teLecturer = User::where('email', 'dosen.te1@temudosen.test')->firstOrFail();
+        $this->assertSame('TE-ULM', $teLecturer->tenant->kode);
 
         $appointment = Appointment::with(['schedule', 'student', 'logs'])->firstOrFail();
         $this->assertNotNull($appointment->schedule);
         $this->assertNotNull($appointment->student);
         $this->assertNotEmpty($appointment->logs);
+    }
+
+    public function test_deleting_tenant_with_users_is_restricted(): void
+    {
+        $tenant = Tenant::factory()->create();
+        User::factory()->forTenant($tenant)->student()->create();
+
+        $this->expectException(QueryException::class);
+
+        $tenant->delete();
     }
 
     public function test_duplicate_queue_number_in_same_schedule_is_rejected(): void

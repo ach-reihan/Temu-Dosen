@@ -6,12 +6,13 @@ use Database\Factories\UserFactory;
 use Illuminate\Database\Eloquent\Attributes\Fillable;
 use Illuminate\Database\Eloquent\Attributes\Hidden;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 
-#[Fillable(['nama', 'nim_nip', 'email', 'no_wa', 'password_hash', 'role', 'is_active'])]
+#[Fillable(['tenant_id', 'nama', 'nim_nip', 'email', 'no_wa', 'password_hash', 'role', 'is_active'])]
 #[Hidden(['password_hash'])]
 class User extends Authenticatable
 {
@@ -64,6 +65,11 @@ class User extends Authenticatable
         return '';
     }
 
+    public function tenant(): BelongsTo
+    {
+        return $this->belongsTo(Tenant::class, 'tenant_id');
+    }
+
     public function lecturerProfile(): HasOne
     {
         return $this->hasOne(LecturerProfile::class, 'user_id');
@@ -97,5 +103,10 @@ class User extends Authenticatable
     public function isStudent(): bool
     {
         return $this->role === self::ROLE_STUDENT;
+    }
+
+    public function belongsToSameTenant(self $other): bool
+    {
+        return $this->tenant_id === $other->tenant_id;
     }
 }

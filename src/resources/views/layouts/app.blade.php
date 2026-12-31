@@ -4,7 +4,7 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <meta name="csrf-token" content="{{ csrf_token() }}">
-    <title>@yield('title', 'TemuDosen') — Sistem Bimbingan Akademik TI ULM</title>
+    <title>@yield('title', 'TemuDosen') — Layanan SaaS Bimbingan Akademik</title>
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <style>
@@ -120,6 +120,11 @@
                                     <i class="bi bi-activity me-1"></i> Log Sistem
                                 </a>
                             </li>
+                            <li class="nav-item">
+                                <a class="nav-link {{ request()->routeIs('admin.tenant.*') ? 'active fw-semibold' : '' }}" href="{{ route('admin.tenant.edit') }}">
+                                    <i class="bi bi-building me-1"></i> Institusi
+                                </a>
+                            </li>
                         @endif
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('profile.*') ? 'active fw-semibold' : '' }}" href="{{ route('profile.edit') }}">
@@ -129,7 +134,12 @@
                     </ul>
 
                     <div class="d-flex flex-column flex-lg-row align-items-lg-center gap-2 gap-lg-3">
-                        <div class="text-white-50 small d-flex align-items-center gap-2">
+                        <div class="text-white-50 small d-flex flex-wrap align-items-center gap-2">
+                            @if (auth()->user()->tenant)
+                                <span class="badge bg-light text-dark" title="Program Studi / Institusi">
+                                    <i class="bi bi-building me-1"></i>{{ auth()->user()->tenant->nama }}
+                                </span>
+                            @endif
                             <span class="badge bg-warning text-dark text-uppercase">
                                 @if (auth()->user()->isAdmin())
                                     Administrator
@@ -155,6 +165,9 @@
                         </li>
                         <li class="nav-item">
                             <a class="nav-link {{ request()->routeIs('register') ? 'active fw-semibold' : '' }}" href="{{ route('register') }}">Daftar Mahasiswa</a>
+                        </li>
+                        <li class="nav-item">
+                            <a class="nav-link {{ request()->routeIs('tenant.register*') ? 'active fw-semibold' : '' }}" href="{{ route('tenant.register') }}">Daftar Institusi</a>
                         </li>
                     </ul>
                 @endauth
@@ -197,7 +210,15 @@
 
     <footer class="bg-white border-top py-3 mt-auto">
         <div class="container text-center text-muted small">
-            &copy; {{ date('Y') }} TemuDosen &mdash; Program Studi Teknologi Informasi, Universitas Lambung Mangkurat
+            @auth
+                @if (auth()->user()->tenant)
+                    &copy; {{ date('Y') }} TemuDosen &mdash; {{ auth()->user()->tenant->nama }}{{ auth()->user()->tenant->fakultas_institusi ? ', ' . auth()->user()->tenant->fakultas_institusi : '' }}
+                @else
+                    &copy; {{ date('Y') }} TemuDosen &mdash; Layanan SaaS Penjadwalan &amp; Antrean Bimbingan Akademik
+                @endif
+            @else
+                &copy; {{ date('Y') }} TemuDosen &mdash; Layanan SaaS Penjadwalan &amp; Antrean Bimbingan Akademik
+            @endauth
         </div>
     </footer>
 

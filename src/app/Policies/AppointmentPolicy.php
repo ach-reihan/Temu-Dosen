@@ -10,7 +10,9 @@ class AppointmentPolicy
     public function view(User $user, Appointment $appointment): bool
     {
         if ($user->isAdmin()) {
-            return true;
+            $appointment->loadMissing('schedule.lecturer');
+
+            return $appointment->schedule->lecturer->tenant_id === $user->tenant_id;
         }
 
         if ($user->isStudent()) {

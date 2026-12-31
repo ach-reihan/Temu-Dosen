@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Database\Eloquent\Factories\Factory;
 use Illuminate\Support\Facades\Hash;
@@ -24,6 +25,7 @@ class UserFactory extends Factory
     public function definition(): array
     {
         return [
+            'tenant_id' => fn () => Tenant::query()->orderBy('id')->value('id') ?? Tenant::factory()->create()->id,
             'nama' => fake()->name(),
             'nim_nip' => fake()->unique()->numerify('2310817######'),
             'email' => fake()->unique()->safeEmail(),
@@ -61,6 +63,13 @@ class UserFactory extends Factory
     {
         return $this->state(fn (array $attributes) => [
             'is_active' => false,
+        ]);
+    }
+
+    public function forTenant(Tenant $tenant): static
+    {
+        return $this->state(fn (array $attributes) => [
+            'tenant_id' => $tenant->id,
         ]);
     }
 }

@@ -22,9 +22,14 @@ class AppointmentService
     {
         return DB::transaction(function () use ($scheduleId, $student, $topik, $deskripsi) {
             /** @var Schedule $schedule */
-            $schedule = Schedule::where('id', $scheduleId)
+            $schedule = Schedule::with('lecturer')
+                ->where('id', $scheduleId)
                 ->lockForUpdate()
                 ->firstOrFail();
+
+            if (! $schedule->lecturer || $schedule->lecturer->tenant_id !== $student->tenant_id) {
+                throw new AuthorizationException('Anda tidak dapat mengajukan reservasi pada jadwal program studi lain.');
+            }
 
             if ($schedule->status !== Schedule::STATUS_ACTIVE) {
                 throw new BusinessRuleException('Jadwal ini sedang ditutup dan tidak menerima pengajuan baru.');

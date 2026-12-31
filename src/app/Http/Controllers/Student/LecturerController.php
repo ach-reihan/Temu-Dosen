@@ -16,7 +16,8 @@ class LecturerController extends Controller
         $query = trim((string) $request->query('q', ''));
         $today = now()->toDateString();
 
-        $lecturers = User::where('role', User::ROLE_LECTURER)
+        $lecturers = User::where('tenant_id', $request->user()->tenant_id)
+            ->where('role', User::ROLE_LECTURER)
             ->where('is_active', true)
             ->with([
                 'lecturerProfile',

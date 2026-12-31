@@ -10,7 +10,14 @@ class UpdateUserRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return $this->user()?->isAdmin() ?? false;
+        $actor = $this->user();
+        /** @var User|null $target */
+        $target = $this->route('user');
+
+        return $actor !== null
+            && $actor->isAdmin()
+            && $target !== null
+            && $actor->belongsToSameTenant($target);
     }
 
     /**

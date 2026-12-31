@@ -15,6 +15,7 @@ return new class extends Migration
             $table->engine = 'InnoDB';
 
             $table->increments('id');
+            $table->unsignedInteger('tenant_id');
             $table->string('nama', 100);
             $table->string('nim_nip', 30)->unique();
             $table->string('email', 100)->unique();
@@ -23,6 +24,12 @@ return new class extends Migration
             $table->enum('role', ['admin', 'dosen', 'mahasiswa']);
             $table->boolean('is_active')->default(true);
             $table->timestamp('created_at')->useCurrent();
+
+            $table->index('tenant_id');
+            $table->foreign('tenant_id')
+                ->references('id')
+                ->on('tenants')
+                ->restrictOnDelete();
         });
 
         Schema::create('password_reset_tokens', function (Blueprint $table) {

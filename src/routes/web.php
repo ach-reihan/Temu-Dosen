@@ -3,6 +3,7 @@
 use App\Http\Controllers\Admin\DashboardController as AdminDashboardController;
 use App\Http\Controllers\Admin\LogController as AdminLogController;
 use App\Http\Controllers\Admin\ScheduleController as AdminScheduleController;
+use App\Http\Controllers\Admin\TenantController as AdminTenantController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\AuthController;
 use App\Http\Controllers\Lecturer\DashboardController as LecturerDashboardController;
@@ -12,6 +13,7 @@ use App\Http\Controllers\ProfileController;
 use App\Http\Controllers\Student\DashboardController as StudentDashboardController;
 use App\Http\Controllers\Student\LecturerController as StudentLecturerController;
 use App\Http\Controllers\Student\ReservationController as StudentReservationController;
+use App\Http\Controllers\TenantRegistrationController;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Route;
 
@@ -28,9 +30,11 @@ Route::middleware('guest')->group(function () {
     Route::post('/login', [AuthController::class, 'login'])->name('login.attempt');
     Route::get('/register', [AuthController::class, 'showRegister'])->name('register');
     Route::post('/register', [AuthController::class, 'register'])->name('register.store');
+    Route::get('/daftar-institusi', [TenantRegistrationController::class, 'create'])->name('tenant.register');
+    Route::post('/daftar-institusi', [TenantRegistrationController::class, 'store'])->name('tenant.register.store');
 });
 
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'tenant.active'])->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
     Route::get('/profil', [ProfileController::class, 'edit'])->name('profile.edit');
@@ -40,7 +44,7 @@ Route::middleware('auth')->group(function () {
 
 Route::prefix('mahasiswa')
     ->name('student.')
-    ->middleware(['auth', 'role:mahasiswa'])
+    ->middleware(['auth', 'tenant.active', 'role:mahasiswa'])
     ->group(function () {
         Route::get('/dashboard', [StudentDashboardController::class, 'index'])->name('dashboard');
         Route::get('/dosen', [StudentLecturerController::class, 'index'])->name('lecturers.index');
@@ -55,7 +59,7 @@ Route::prefix('mahasiswa')
 
 Route::prefix('dosen')
     ->name('lecturer.')
-    ->middleware(['auth', 'role:dosen'])
+    ->middleware(['auth', 'tenant.active', 'role:dosen'])
     ->group(function () {
         Route::get('/dashboard', [LecturerDashboardController::class, 'index'])->name('dashboard');
 
@@ -76,9 +80,11 @@ Route::prefix('dosen')
 
 Route::prefix('admin')
     ->name('admin.')
-    ->middleware(['auth', 'role:admin'])
+    ->middleware(['auth', 'tenant.active', 'role:admin'])
     ->group(function () {
         Route::get('/dashboard', [AdminDashboardController::class, 'index'])->name('dashboard');
+        Route::get('/institusi', [AdminTenantController::class, 'edit'])->name('tenant.edit');
+        Route::put('/institusi', [AdminTenantController::class, 'update'])->name('tenant.update');
         Route::resource('/pengguna', AdminUserController::class)
             ->except(['show'])
             ->names('users')

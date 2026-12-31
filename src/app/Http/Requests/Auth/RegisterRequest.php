@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Auth;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class RegisterRequest extends FormRequest
 {
@@ -12,11 +13,12 @@ class RegisterRequest extends FormRequest
     }
 
     /**
-     * @return array<string, array<int, string>>
+     * @return array<string, array<int, mixed>>
      */
     public function rules(): array
     {
         return [
+            'tenant_id' => ['required', 'integer', Rule::exists('tenants', 'id')->where('is_active', true)],
             'nama' => ['required', 'string', 'max:100'],
             'nim_nip' => ['required', 'string', 'max:30', 'unique:users,nim_nip'],
             'email' => ['required', 'email', 'max:100', 'unique:users,email'],
@@ -31,6 +33,9 @@ class RegisterRequest extends FormRequest
     public function messages(): array
     {
         return [
+            'tenant_id.required' => 'Program studi / institusi wajib dipilih.',
+            'tenant_id.integer' => 'Pilihan program studi / institusi tidak valid.',
+            'tenant_id.exists' => 'Program studi / institusi tidak ditemukan atau sedang nonaktif.',
             'nama.required' => 'Nama lengkap wajib diisi.',
             'nama.max' => 'Nama lengkap maksimal 100 karakter.',
             'nim_nip.required' => 'NIM wajib diisi.',

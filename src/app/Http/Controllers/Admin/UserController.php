@@ -20,6 +20,7 @@ class UserController extends Controller
         $search = trim((string) $request->query('q', ''));
 
         $users = User::with('lecturerProfile')
+            ->where('tenant_id', $request->user()->tenant_id)
             ->when(in_array($role, [User::ROLE_ADMIN, User::ROLE_LECTURER, User::ROLE_STUDENT], true), fn ($q) => $q->where('role', $role))
             ->when($search !== '', function ($q) use ($search) {
                 $like = '%'.$search.'%';
@@ -46,6 +47,7 @@ class UserController extends Controller
         $data = $request->validated();
 
         $user = User::create([
+            'tenant_id' => $request->user()->tenant_id,
             'nama' => trim($data['nama']),
             'nim_nip' => trim($data['nim_nip']),
             'email' => strtolower(trim($data['email'])),
@@ -68,8 +70,9 @@ class UserController extends Controller
             ->with('success', 'Pengguna berhasil ditambahkan.');
     }
 
-    public function edit(User $user): View
+    public function edit(Request $request, User $user): View
     {
+        $this->ensureSameTenant($request->user(), $user);
         $user->load('lecturerProfile');
 
         return view('admin.users.form', ['target' => $user]);
@@ -77,6 +80,7 @@ class UserController extends Controller
 
     public function update(UpdateUserRequest $request, User $user): RedirectResponse
     {
+        $this->ensureSameTenant($request->user(), $user);
         $data = $request->validated();
 
         $payload = [
@@ -112,6 +116,8 @@ class UserController extends Controller
 
     public function toggleActive(Request $request, User $user): RedirectResponse
     {
+        $this->ensureSameTenant($request->user(), $user);
+
         if ($user->id === $request->user()->id) {
             return back()->with('error', 'Anda tidak dapat menonaktifkan akun Anda sendiri.');
         }
@@ -127,6 +133,8 @@ class UserController extends Controller
 
     public function destroy(Request $request, User $user): RedirectResponse
     {
+        $this->ensureSameTenant($request->user(), $user);
+
         if ($user->id === $request->user()->id) {
             return back()->with('error', 'Anda tidak dapat menghapus akun Anda sendiri.');
         }
@@ -151,5 +159,14 @@ class UserController extends Controller
         return redirect()
             ->route('admin.users.index')
             ->with('success', 'Pengguna berhasil dihapus.');
+    }
+
+    private function ensureSameTenant(User $actor, User $target): void
+    {
+        abort_unless(
+            $actor->belongsToSameTenant($target),
+            403,
+            'Anda tidak memiliki akses ke pengguna dari program studi lain.',
+        );
     }
 }

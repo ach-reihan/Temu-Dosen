@@ -27,6 +27,17 @@
                     @method('PUT')
 
                     <div class="mb-3">
+                        <label for="tenant_display" class="form-label fw-semibold">Program Studi / Institusi</label>
+                        <input
+                            type="text"
+                            id="tenant_display"
+                            class="form-control bg-light"
+                            value="{{ $user->tenant ? $user->tenant->nama . ' (' . $user->tenant->kode . ')' . ($user->tenant->fakultas_institusi ? ' — ' . $user->tenant->fakultas_institusi : '') : '-' }}"
+                            disabled
+                        >
+                    </div>
+
+                    <div class="mb-3">
                         <label for="nim_nip_display" class="form-label fw-semibold">{{ $user->isLecturer() ? 'NIP' : ($user->isAdmin() ? 'ID Administrator' : 'NIM') }}</label>
                         <input type="text" id="nim_nip_display" class="form-control bg-light" value="{{ $user->nim_nip }}" disabled>
                         <div class="form-text">Nomor identitas hanya dapat diubah oleh administrator.</div>

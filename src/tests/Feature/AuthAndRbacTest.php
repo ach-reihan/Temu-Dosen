@@ -2,6 +2,7 @@
 
 namespace Tests\Feature;
 
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Support\Facades\Hash;
@@ -120,7 +121,13 @@ class AuthAndRbacTest extends TestCase
 
     public function test_student_registration_forces_student_role_and_logs_in(): void
     {
+        $tenant = Tenant::factory()->create([
+            'kode' => 'TI-TEST',
+            'nama' => 'S1 Teknologi Informasi',
+        ]);
+
         $response = $this->post('/register', [
+            'tenant_id' => $tenant->id,
             'nama' => 'Mahasiswa Baru',
             'nim_nip' => '2310817110099',
             'email' => 'baru@temudosen.test',
@@ -133,6 +140,7 @@ class AuthAndRbacTest extends TestCase
         $response->assertRedirect(route('student.dashboard'));
 
         $user = User::where('email', 'baru@temudosen.test')->firstOrFail();
+        $this->assertSame($tenant->id, $user->tenant_id);
         $this->assertSame(User::ROLE_STUDENT, $user->role);
         $this->assertTrue($user->is_active);
         $this->assertTrue(Hash::check('password123', $user->password_hash));
@@ -141,6 +149,8 @@ class AuthAndRbacTest extends TestCase
 
     public function test_registration_rejects_duplicate_and_invalid_inputs(): void
     {
+        $inactiveTenant = Tenant::factory()->inactive()->create();
+
         User::factory()->student()->create([
             'email' => 'existing@temudosen.test',
             'nim_nip' => '2310817110055',
@@ -148,6 +158,7 @@ class AuthAndRbacTest extends TestCase
 
         $this->from('/register')
             ->post('/register', [
+                'tenant_id' => $inactiveTenant->id,
                 'nama' => '',
                 'nim_nip' => '2310817110055',
                 'email' => 'not-an-email',
@@ -155,7 +166,7 @@ class AuthAndRbacTest extends TestCase
                 'password_confirmation' => 'mismatch',
             ])
             ->assertRedirect('/register')
-            ->assertSessionHasErrors(['nama', 'nim_nip', 'email', 'password']);
+            ->assertSessionHasErrors(['tenant_id', 'nama', 'nim_nip', 'email', 'password']);
 
         $this->assertGuest();
     }

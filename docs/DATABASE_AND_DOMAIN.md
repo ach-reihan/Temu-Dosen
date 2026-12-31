@@ -4,14 +4,26 @@ This document defines the exact relational database schema (MariaDB 11.4, InnoDB
 
 ---
 
-## 1. Database Schema (5 Tables)
+## 1. Database Schema (6 Tables — Multi-Tenant SaaS)
 
 > **Important for Laravel:** Use Laravel Migrations that produce this exact schema, including raw `CHECK` constraints and explicit `ON DELETE` rules. Disable Laravel's default `updated_at` on tables that do not have it (`const UPDATED_AT = null;`).
+
+### 1.0 `tenants`
+| Column | Type | Constraints | Notes |
+| :--- | :--- | :--- | :--- |
+| `id` | `INT UNSIGNED` | PK, AUTO_INCREMENT | Primary key. |
+| `kode` | `VARCHAR(30)` | NOT NULL, UNIQUE | Unique study program / institution code (e.g., `TI-ULM`, `TE-ULM`). |
+| `nama` | `VARCHAR(150)` | NOT NULL | Study program / institution display name. |
+| `slug` | `VARCHAR(100)` | NOT NULL, UNIQUE | URL-safe tenant identifier. |
+| `fakultas_institusi` | `VARCHAR(150)` | NULL | Optional faculty and university name. |
+| `is_active` | `TINYINT(1)` | NOT NULL, DEFAULT `1` | Active flag; inactive tenants block login and active sessions. |
+| `created_at` | `TIMESTAMP` | DEFAULT CURRENT_TIMESTAMP | No `updated_at` column. |
 
 ### 1.1 `users`
 | Column | Type | Constraints | Notes |
 | :--- | :--- | :--- | :--- |
 | `id` | `INT UNSIGNED` | PK, AUTO_INCREMENT | Primary key. |
+| `tenant_id` | `INT UNSIGNED` | FK -> `tenants.id`, NOT NULL, INDEX | Isolates every user to a single tenant. `ON DELETE RESTRICT`. |
 | `nama` | `VARCHAR(100)` | NOT NULL | Full name. |
 | `nim_nip` | `VARCHAR(30)` | NOT NULL, UNIQUE | Student NIM or Lecturer NIP/NIDN. |
 | `email` | `VARCHAR(100)` | NOT NULL, UNIQUE | Login email. |
@@ -111,4 +123,5 @@ Every successful transition MUST insert a row into `appointment_logs` within the
 ### 2.4 Deletion Rules
 * **Schedules:** Cannot be deleted if any `appointments` exist for that `schedule_id`. UI must switch the `"Hapus"` button to `"Tutup"` (`status = 'tutup'`).
 * **Appointments:** Students can only edit (`topik`, `deskripsi`) or hard-delete an appointment while `status === 'menunggu'`. Deleting cascades to `appointment_logs`.
-* **Users:** Admins can only delete users who have no related schedules, appointments, or logs (`ON DELETE RESTRICT`). Otherwise, Admin must deactivate them (`is_active = 0`).
+* **Tenants:** Cannot be deleted if any `users` belong to that `tenant_id` (`ON DELETE RESTRICT`). Deactivate the tenant (`is_active = 0`) instead to suspend access cleanly.
+* **Users:** Admins can only delete users within their own tenant who have no related schedules, appointments, or logs (`ON DELETE RESTRICT`). Otherwise, Admin must deactivate them (`is_active = 0`).

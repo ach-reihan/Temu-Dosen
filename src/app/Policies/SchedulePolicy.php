@@ -9,7 +9,13 @@ class SchedulePolicy
 {
     public function view(User $user, Schedule $schedule): bool
     {
-        return $user->isAdmin() || ($user->isLecturer() && $schedule->lecturer_id === $user->id);
+        if ($user->isAdmin()) {
+            $schedule->loadMissing('lecturer');
+
+            return $schedule->lecturer->tenant_id === $user->tenant_id;
+        }
+
+        return $user->isLecturer() && $schedule->lecturer_id === $user->id;
     }
 
     public function update(User $user, Schedule $schedule): bool

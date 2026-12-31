@@ -9,11 +9,35 @@
             <div class="card-body p-4 p-md-5">
                 <div class="text-center mb-4">
                     <h1 class="h4 fw-bold td-text-navy mb-1">Pendaftaran Akun Mahasiswa</h1>
-                    <p class="text-muted small mb-0">Akun dosen dan administrator dibuat oleh administrator sistem.</p>
+                    <p class="text-muted small mb-0">Pilih program studi / institusi Anda. Akun dosen dan administrator dibuat oleh admin institusi.</p>
                 </div>
 
                 <form method="POST" action="{{ route('register.store') }}" novalidate>
                     @csrf
+
+                    <div class="mb-3">
+                        <label for="tenant_id" class="form-label fw-semibold">Program Studi / Institusi</label>
+                        <select
+                            id="tenant_id"
+                            name="tenant_id"
+                            class="form-select @error('tenant_id') is-invalid @enderror"
+                            required
+                        >
+                            <option value="">-- Pilih Program Studi / Institusi --</option>
+                            @foreach ($tenants as $tenant)
+                                <option value="{{ $tenant->id }}" @selected((string) old('tenant_id') === (string) $tenant->id)>
+                                    {{ $tenant->nama }}{{ $tenant->fakultas_institusi ? ' — ' . $tenant->fakultas_institusi : '' }} ({{ $tenant->kode }})
+                                </option>
+                            @endforeach
+                        </select>
+                        @error('tenant_id')
+                            <div class="invalid-feedback">{{ $message }}</div>
+                        @enderror
+                        <div class="form-text">
+                            Institusi belum terdaftar?
+                            <a href="{{ route('tenant.register') }}" class="td-text-navy text-decoration-none fw-semibold">Daftarkan program studi / institusi baru</a>.
+                        </div>
+                    </div>
 
                     <div class="mb-3">
                         <label for="nama" class="form-label fw-semibold">Nama Lengkap</label>

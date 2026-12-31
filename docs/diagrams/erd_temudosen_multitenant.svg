@@ -1,0 +1,252 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 716" width="1120" height="716" role="img" aria-label="Entity Relationship Diagram TemuDosen Multi-Tenant">
+  <rect width="100%" height="100%" fill="#FFFFFF"/>
+  <g id="relationships">
+    <polyline points="560,222 560,286" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+    <line x1="554" y1="229" x2="566" y2="229" stroke="#475569" stroke-width="1.3"/>
+    <line x1="554" y1="234" x2="566" y2="234" stroke="#475569" stroke-width="1.3"/>
+    <line x1="560" y1="274" x2="553.5" y2="286" stroke="#475569" stroke-width="1.3"/>
+    <line x1="560" y1="274" x2="566.5" y2="286" stroke="#475569" stroke-width="1.3"/>
+    <circle cx="560" cy="270" r="3.6" fill="#FFFFFF" stroke="#475569" stroke-width="1.3"/>
+    <text x="572" y="238" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">1</text>
+    <text x="572" y="258.0" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">menaungi</text>
+    <text x="572" y="276" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">N</text>
+    <polyline points="296,279 362,279 362,333 430,333" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+    <line x1="303" y1="273" x2="303" y2="285" stroke="#475569" stroke-width="1.3"/>
+    <line x1="308" y1="273" x2="308" y2="285" stroke="#475569" stroke-width="1.3"/>
+    <line x1="423" y1="327" x2="423" y2="339" stroke="#475569" stroke-width="1.3"/>
+    <line x1="418" y1="327" x2="418" y2="339" stroke="#475569" stroke-width="1.3"/>
+    <text x="314" y="269" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">1 : 1</text>
+    <polyline points="690,333 758,333 758,93 824,93" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+    <line x1="697" y1="327" x2="697" y2="339" stroke="#475569" stroke-width="1.3"/>
+    <line x1="702" y1="327" x2="702" y2="339" stroke="#475569" stroke-width="1.3"/>
+    <line x1="812" y1="93" x2="824" y2="86.5" stroke="#475569" stroke-width="1.3"/>
+    <line x1="812" y1="93" x2="824" y2="99.5" stroke="#475569" stroke-width="1.3"/>
+    <circle cx="808" cy="93" r="3.6" fill="#FFFFFF" stroke="#475569" stroke-width="1.3"/>
+    <text x="700" y="323" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">1</text>
+    <text x="749" y="214" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">membuat</text>
+    <text x="802" y="83" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">N</text>
+    <polyline points="954,288 954,396" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+    <line x1="948" y1="295" x2="960" y2="295" stroke="#475569" stroke-width="1.3"/>
+    <line x1="948" y1="300" x2="960" y2="300" stroke="#475569" stroke-width="1.3"/>
+    <line x1="954" y1="384" x2="947.5" y2="396" stroke="#475569" stroke-width="1.3"/>
+    <line x1="954" y1="384" x2="960.5" y2="396" stroke="#475569" stroke-width="1.3"/>
+    <circle cx="954" cy="380" r="3.6" fill="#FFFFFF" stroke="#475569" stroke-width="1.3"/>
+    <text x="966" y="304" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">1</text>
+    <text x="966" y="346.0" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">menampung</text>
+    <text x="966" y="386" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">N</text>
+    <polyline points="690,465 758,465 758,487 824,487" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+    <line x1="697" y1="459" x2="697" y2="471" stroke="#475569" stroke-width="1.3"/>
+    <line x1="702" y1="459" x2="702" y2="471" stroke="#475569" stroke-width="1.3"/>
+    <line x1="812" y1="487" x2="824" y2="480.5" stroke="#475569" stroke-width="1.3"/>
+    <line x1="812" y1="487" x2="824" y2="493.5" stroke="#475569" stroke-width="1.3"/>
+    <circle cx="808" cy="487" r="3.6" fill="#FFFFFF" stroke="#475569" stroke-width="1.3"/>
+    <text x="700" y="455" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">1</text>
+    <text x="749" y="474" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">memesan</text>
+    <text x="802" y="477" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">N</text>
+    <polyline points="430,487 362,487 362,619 296,619" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+    <line x1="423" y1="481" x2="423" y2="493" stroke="#475569" stroke-width="1.3"/>
+    <line x1="418" y1="481" x2="418" y2="493" stroke="#475569" stroke-width="1.3"/>
+    <line x1="308" y1="619" x2="296" y2="612.5" stroke="#475569" stroke-width="1.3"/>
+    <line x1="308" y1="619" x2="296" y2="625.5" stroke="#475569" stroke-width="1.3"/>
+    <circle cx="312" cy="619" r="3.6" fill="#FFFFFF" stroke="#475569" stroke-width="1.3"/>
+    <text x="414" y="477" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">1</text>
+    <text x="371" y="558" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">mengubah</text>
+    <text x="316" y="609" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">N</text>
+    <polyline points="824,648 296,648" fill="none" stroke="#475569" stroke-width="1.3" stroke-linejoin="round"/>
+    <line x1="817" y1="642" x2="817" y2="654" stroke="#475569" stroke-width="1.3"/>
+    <line x1="812" y1="642" x2="812" y2="654" stroke="#475569" stroke-width="1.3"/>
+    <line x1="308" y1="648" x2="296" y2="641.5" stroke="#475569" stroke-width="1.3"/>
+    <line x1="308" y1="648" x2="296" y2="654.5" stroke="#475569" stroke-width="1.3"/>
+    <circle cx="312" cy="648" r="3.6" fill="#FFFFFF" stroke="#475569" stroke-width="1.3"/>
+    <text x="808" y="638" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">1</text>
+    <text x="560.0" y="640" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#334155">mencatat perubahan</text>
+    <text x="316" y="664" text-anchor="start" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10" fill="#334155">N</text>
+  </g>
+  <g id="entity-tenants">
+    <defs>
+      <clipPath id="clip-tenants">
+        <rect x="430" y="24" width="260" height="198" rx="6" ry="6"/>
+      </clipPath>
+    </defs>
+    <rect x="430" y="24" width="260" height="198" rx="6" ry="6" fill="#FFFFFF" stroke="#4E9A8A" stroke-width="1.4"/>
+    <rect x="430" y="24" width="260" height="30" fill="#D7EFE8" clip-path="url(#clip-tenants)"/>
+    <line x1="430" y1="54" x2="690" y2="54" stroke="#4E9A8A" stroke-width="1.1"/>
+    <text x="560.0" y="44" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">tenants</text>
+    <text x="442" y="75" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">PK</text>
+    <text x="470" y="75" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">id</text>
+    <text x="678" y="75" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="442" y="97" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">UQ</text>
+    <text x="470" y="97" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">kode</text>
+    <text x="678" y="97" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(30)</text>
+    <text x="470" y="119" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">nama</text>
+    <text x="678" y="119" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(150)</text>
+    <text x="442" y="141" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">UQ</text>
+    <text x="470" y="141" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">slug</text>
+    <text x="678" y="141" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(100)</text>
+    <text x="470" y="163" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">fakultas_institusi</text>
+    <text x="678" y="163" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(150)</text>
+    <text x="470" y="185" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">is_active</text>
+    <text x="678" y="185" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TINYINT(1)</text>
+    <text x="470" y="207" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">created_at</text>
+    <text x="678" y="207" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TIMESTAMP</text>
+    <rect x="430" y="24" width="260" height="198" rx="6" ry="6" fill="none" stroke="#4E9A8A" stroke-width="1.4"/>
+  </g>
+  <g id="entity-lecturer_profiles">
+    <defs>
+      <clipPath id="clip-lecturer_profiles">
+        <rect x="36" y="210" width="260" height="154" rx="6" ry="6"/>
+      </clipPath>
+    </defs>
+    <rect x="36" y="210" width="260" height="154" rx="6" ry="6" fill="#FFFFFF" stroke="#5F7DB5" stroke-width="1.4"/>
+    <rect x="36" y="210" width="260" height="30" fill="#DCE5F8" clip-path="url(#clip-lecturer_profiles)"/>
+    <line x1="36" y1="240" x2="296" y2="240" stroke="#5F7DB5" stroke-width="1.1"/>
+    <text x="166.0" y="230" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">lecturer_profiles</text>
+    <text x="48" y="261" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">PK</text>
+    <text x="76" y="261" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">id</text>
+    <text x="284" y="261" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="48" y="283" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">FK</text>
+    <text x="76" y="283" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">user_id</text>
+    <text x="284" y="283" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT, UNIQUE</text>
+    <text x="76" y="305" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">nidn</text>
+    <text x="284" y="305" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(20)</text>
+    <text x="76" y="327" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">bidang_keahlian</text>
+    <text x="284" y="327" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(150)</text>
+    <text x="76" y="349" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">ruang_kerja</text>
+    <text x="284" y="349" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(100)</text>
+    <rect x="36" y="210" width="260" height="154" rx="6" ry="6" fill="none" stroke="#5F7DB5" stroke-width="1.4"/>
+  </g>
+  <g id="entity-users">
+    <defs>
+      <clipPath id="clip-users">
+        <rect x="430" y="286" width="260" height="264" rx="6" ry="6"/>
+      </clipPath>
+    </defs>
+    <rect x="430" y="286" width="260" height="264" rx="6" ry="6" fill="#FFFFFF" stroke="#5D80B6" stroke-width="1.4"/>
+    <rect x="430" y="286" width="260" height="30" fill="#DCE7F7" clip-path="url(#clip-users)"/>
+    <line x1="430" y1="316" x2="690" y2="316" stroke="#5D80B6" stroke-width="1.1"/>
+    <text x="560.0" y="306" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">users</text>
+    <text x="442" y="337" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">PK</text>
+    <text x="470" y="337" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">id</text>
+    <text x="678" y="337" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="442" y="359" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">FK</text>
+    <text x="470" y="359" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">tenant_id</text>
+    <text x="678" y="359" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="470" y="381" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">nama</text>
+    <text x="678" y="381" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(100)</text>
+    <text x="442" y="403" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">UQ</text>
+    <text x="470" y="403" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">nim_nip</text>
+    <text x="678" y="403" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(30)</text>
+    <text x="442" y="425" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">UQ</text>
+    <text x="470" y="425" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">email</text>
+    <text x="678" y="425" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(100)</text>
+    <text x="470" y="447" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">no_wa</text>
+    <text x="678" y="447" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(20)</text>
+    <text x="470" y="469" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">password_hash</text>
+    <text x="678" y="469" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(255)</text>
+    <text x="470" y="491" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">role</text>
+    <text x="678" y="491" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">ENUM</text>
+    <text x="470" y="513" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">is_active</text>
+    <text x="678" y="513" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TINYINT(1)</text>
+    <text x="470" y="535" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">created_at</text>
+    <text x="678" y="535" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TIMESTAMP</text>
+    <rect x="430" y="286" width="260" height="264" rx="6" ry="6" fill="none" stroke="#5D80B6" stroke-width="1.4"/>
+  </g>
+  <g id="entity-schedules">
+    <defs>
+      <clipPath id="clip-schedules">
+        <rect x="824" y="24" width="260" height="264" rx="6" ry="6"/>
+      </clipPath>
+    </defs>
+    <rect x="824" y="24" width="260" height="264" rx="6" ry="6" fill="#FFFFFF" stroke="#C78A44" stroke-width="1.4"/>
+    <rect x="824" y="24" width="260" height="30" fill="#FBEAD2" clip-path="url(#clip-schedules)"/>
+    <line x1="824" y1="54" x2="1084" y2="54" stroke="#C78A44" stroke-width="1.1"/>
+    <text x="954.0" y="44" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">schedules</text>
+    <text x="836" y="75" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">PK</text>
+    <text x="864" y="75" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">id</text>
+    <text x="1072" y="75" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="836" y="97" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">FK</text>
+    <text x="864" y="97" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">lecturer_id</text>
+    <text x="1072" y="97" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="864" y="119" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">tanggal</text>
+    <text x="1072" y="119" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">DATE</text>
+    <text x="864" y="141" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">jam_mulai</text>
+    <text x="1072" y="141" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TIME</text>
+    <text x="864" y="163" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">jam_selesai</text>
+    <text x="1072" y="163" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TIME</text>
+    <text x="864" y="185" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">lokasi</text>
+    <text x="1072" y="185" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(100)</text>
+    <text x="864" y="207" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">durasi_menit</text>
+    <text x="1072" y="207" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TINYINT</text>
+    <text x="864" y="229" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">kuota</text>
+    <text x="1072" y="229" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TINYINT</text>
+    <text x="864" y="251" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">status</text>
+    <text x="1072" y="251" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">ENUM</text>
+    <text x="864" y="273" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">created_at</text>
+    <text x="1072" y="273" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TIMESTAMP</text>
+    <rect x="824" y="24" width="260" height="264" rx="6" ry="6" fill="none" stroke="#C78A44" stroke-width="1.4"/>
+  </g>
+  <g id="entity-appointments">
+    <defs>
+      <clipPath id="clip-appointments">
+        <rect x="824" y="396" width="260" height="264" rx="6" ry="6"/>
+      </clipPath>
+    </defs>
+    <rect x="824" y="396" width="260" height="264" rx="6" ry="6" fill="#FFFFFF" stroke="#7C6CB8" stroke-width="1.4"/>
+    <rect x="824" y="396" width="260" height="30" fill="#E8E3FA" clip-path="url(#clip-appointments)"/>
+    <line x1="824" y1="426" x2="1084" y2="426" stroke="#7C6CB8" stroke-width="1.1"/>
+    <text x="954.0" y="416" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">appointments</text>
+    <text x="836" y="447" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">PK</text>
+    <text x="864" y="447" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">id</text>
+    <text x="1072" y="447" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="836" y="469" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">FK</text>
+    <text x="864" y="469" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">schedule_id</text>
+    <text x="1072" y="469" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="836" y="491" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">FK</text>
+    <text x="864" y="491" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">student_id</text>
+    <text x="1072" y="491" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="836" y="513" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">UQ</text>
+    <text x="864" y="513" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">no_antrean</text>
+    <text x="1072" y="513" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">SMALLINT</text>
+    <text x="864" y="535" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">topik</text>
+    <text x="1072" y="535" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(150)</text>
+    <text x="864" y="557" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">deskripsi</text>
+    <text x="1072" y="557" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TEXT</text>
+    <text x="864" y="579" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">status</text>
+    <text x="1072" y="579" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">ENUM</text>
+    <text x="864" y="601" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">catatan_dosen</text>
+    <text x="1072" y="601" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TEXT</text>
+    <text x="864" y="623" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">created_at</text>
+    <text x="1072" y="623" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TIMESTAMP</text>
+    <text x="864" y="645" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">updated_at</text>
+    <text x="1072" y="645" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TIMESTAMP</text>
+    <rect x="824" y="396" width="260" height="264" rx="6" ry="6" fill="none" stroke="#7C6CB8" stroke-width="1.4"/>
+  </g>
+  <g id="entity-appointment_logs">
+    <defs>
+      <clipPath id="clip-appointment_logs">
+        <rect x="36" y="484" width="260" height="176" rx="6" ry="6"/>
+      </clipPath>
+    </defs>
+    <rect x="36" y="484" width="260" height="176" rx="6" ry="6" fill="#FFFFFF" stroke="#737EB3" stroke-width="1.4"/>
+    <rect x="36" y="484" width="260" height="30" fill="#E4E6F6" clip-path="url(#clip-appointment_logs)"/>
+    <line x1="36" y1="514" x2="296" y2="514" stroke="#737EB3" stroke-width="1.1"/>
+    <text x="166.0" y="504" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="12.5" font-weight="700" fill="#1E293B">appointment_logs</text>
+    <text x="48" y="535" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">PK</text>
+    <text x="76" y="535" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">id</text>
+    <text x="284" y="535" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="48" y="557" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">FK</text>
+    <text x="76" y="557" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">appointment_id</text>
+    <text x="284" y="557" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="76" y="579" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">status_lama</text>
+    <text x="284" y="579" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(20)</text>
+    <text x="76" y="601" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">status_baru</text>
+    <text x="284" y="601" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">VARCHAR(20)</text>
+    <text x="48" y="623" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" font-weight="700" fill="#334155">FK</text>
+    <text x="76" y="623" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">changed_by</text>
+    <text x="284" y="623" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">INT</text>
+    <text x="76" y="645" font-family="Consolas, Liberation Mono, Courier New, monospace" font-size="11" fill="#1F2937">created_at</text>
+    <text x="284" y="645" text-anchor="end" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="9.5" fill="#64748B">TIMESTAMP</text>
+    <rect x="36" y="484" width="260" height="176" rx="6" ry="6" fill="none" stroke="#737EB3" stroke-width="1.4"/>
+  </g>
+  <text x="560.0" y="700" text-anchor="middle" font-family="Segoe UI, Arial, Helvetica, sans-serif" font-size="10.5" fill="#64748B">PK: kunci utama, FK: kunci asing, UQ: unik. no_antrean unik per schedule_id. Isolasi multi-tenant melalui tenants (1:N) users.</text>
+</svg>

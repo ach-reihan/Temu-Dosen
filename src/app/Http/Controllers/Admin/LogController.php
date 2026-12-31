@@ -22,7 +22,10 @@ class LogController extends Controller
             Appointment::STATUS_CANCELLED,
         ];
 
+        $tenantId = $request->user()->tenant_id;
+
         $logs = AppointmentLog::with(['appointment.schedule.lecturer', 'appointment.student', 'changer'])
+            ->whereHas('appointment.schedule.lecturer', fn ($q) => $q->where('tenant_id', $tenantId))
             ->when(in_array($status, $validStatuses, true), fn ($q) => $q->where('status_baru', $status))
             ->orderByDesc('created_at')
             ->orderByDesc('id')

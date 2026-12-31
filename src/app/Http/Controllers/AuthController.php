@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\Auth\LoginRequest;
 use App\Http\Requests\Auth\RegisterRequest;
+use App\Models\Tenant;
 use App\Models\User;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -27,7 +28,8 @@ class AuthController extends Controller
         $identifier = trim((string) $request->validated('identifier'));
         $password = (string) $request->validated('password');
 
-        $user = User::where('email', $identifier)
+        $user = User::with('tenant')
+            ->where('email', $identifier)
             ->orWhere('nim_nip', $identifier)
             ->first();
 
@@ -40,6 +42,12 @@ class AuthController extends Controller
         if (! $user->is_active) {
             return back()
                 ->withErrors(['identifier' => 'Akun Anda tidak aktif. Hubungi administrator.'])
+                ->onlyInput('identifier');
+        }
+
+        if (! $user->tenant || ! $user->tenant->is_active) {
+            return back()
+                ->withErrors(['identifier' => 'Program studi / institusi Anda sedang nonaktif. Hubungi administrator.'])
                 ->onlyInput('identifier');
         }
 
@@ -57,7 +65,9 @@ class AuthController extends Controller
             return redirect()->to($this->dashboardUrlFor(Auth::user()));
         }
 
-        return view('auth.register');
+        $tenants = Tenant::active()->orderBy('nama')->get();
+
+        return view('auth.register', compact('tenants'));
     }
 
     public function register(RegisterRequest $request): RedirectResponse
@@ -65,6 +75,7 @@ class AuthController extends Controller
         $data = $request->validated();
 
         $user = User::create([
+            'tenant_id' => (int) $data['tenant_id'],
             'nama' => trim($data['nama']),
             'nim_nip' => trim($data['nim_nip']),
             'email' => strtolower(trim($data['email'])),

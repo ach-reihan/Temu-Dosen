@@ -26,6 +26,11 @@ class ReservationController extends Controller
     public function create(Request $request, Schedule $schedule): View|RedirectResponse
     {
         $schedule->load(['lecturer.lecturerProfile']);
+        abort_unless(
+            $schedule->lecturer && $schedule->lecturer->tenant_id === $request->user()->tenant_id,
+            403,
+            'Anda tidak memiliki akses ke jadwal dari program studi lain.',
+        );
         $remainingQuota = $this->appointmentService->remainingQuota($schedule);
         $alreadyBooked = Appointment::where('schedule_id', $schedule->id)
             ->where('student_id', $request->user()->id)

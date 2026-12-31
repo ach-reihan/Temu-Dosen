@@ -10,9 +10,18 @@
 <div class="d-flex flex-column flex-md-row justify-content-between align-items-md-center mb-4 gap-2">
     <div>
         <h1 class="h4 fw-bold td-text-navy mb-1">Dashboard Administrator</h1>
-        <p class="text-muted small mb-0">Ringkasan data pengguna, jadwal, dan aktivitas sistem TemuDosen.</p>
+        <p class="text-muted small mb-0">
+            Ringkasan data pengguna, jadwal, dan aktivitas untuk
+            <span class="fw-semibold text-dark">{{ $tenant?->nama }}</span>
+            @if ($tenant?->kode)
+                <span class="badge bg-light text-dark border ms-1">{{ $tenant->kode }}</span>
+            @endif
+        </p>
     </div>
     <div class="d-flex flex-wrap gap-2">
+        <a href="{{ route('admin.tenant.edit') }}" class="btn btn-outline-primary btn-sm">
+            <i class="bi bi-building me-1"></i> Profil Institusi
+        </a>
         <a href="{{ route('admin.users.create') }}" class="btn td-btn-primary btn-sm">
             <i class="bi bi-person-plus-fill me-1"></i> Tambah Pengguna
         </a>
